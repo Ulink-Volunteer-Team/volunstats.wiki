@@ -1,3 +1,5 @@
+## [Home](https://github.com/Ulink-Volunteer-Team/statistics-system/wiki/)
+
 ## API
 
 - [index](../wiki/index)
