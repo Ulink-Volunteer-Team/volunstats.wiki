@@ -1,4 +1,4 @@
-[ulink-volunteer-team-statistics-system-backend](../wiki/Home) / [utils/sqlite-wrapper](../wiki/utils.sqlite-wrapper) / TableFrameInitType
+[ulink-volunteer-team-statistics-system-backend](../wiki/modules) / [utils/sqlite-wrapper](../wiki/utils.sqlite-wrapper) / TableFrameInitType
 
 # Type Alias: TableFrameInitType
 

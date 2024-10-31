@@ -1,4 +1,4 @@
-[ulink-volunteer-team-statistics-system-backend](../wiki/Home) / [libs/student-db-manager](../wiki/libs.student-db-manager) / StudentType
+[ulink-volunteer-team-statistics-system-backend](../wiki/modules) / [libs/student-db-manager](../wiki/libs.student-db-manager) / StudentType
 
 # Type Alias: StudentType
 

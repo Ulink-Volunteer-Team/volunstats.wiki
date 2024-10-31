@@ -1,4 +1,4 @@
-[ulink-volunteer-team-statistics-system-backend](../wiki/Home) / [libs/api-schema](../wiki/libs.api-schema) / api\_addStudentBulkSchema
+[ulink-volunteer-team-statistics-system-backend](../wiki/modules) / [libs/api-schema](../wiki/libs.api-schema) / api\_addStudentBulkSchema
 
 # Variable: api\_addStudentBulkSchema
 

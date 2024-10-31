@@ -1,4 +1,4 @@
-[ulink-volunteer-team-statistics-system-backend](../wiki/Home) / utils/my-crypto
+[ulink-volunteer-team-statistics-system-backend](../wiki/modules) / utils/my-crypto
 
 # utils/my-crypto
 

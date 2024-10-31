@@ -1,4 +1,4 @@
-[ulink-volunteer-team-statistics-system-backend](../wiki/Home) / [libs/recruitment-db-manager](../wiki/libs.recruitment-db-manager) / RecruitmentDBManager
+[ulink-volunteer-team-statistics-system-backend](../wiki/modules) / [libs/recruitment-db-manager](../wiki/libs.recruitment-db-manager) / RecruitmentDBManager
 
 # Class: RecruitmentDBManager
 

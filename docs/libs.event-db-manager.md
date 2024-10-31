@@ -1,4 +1,4 @@
-[ulink-volunteer-team-statistics-system-backend](../wiki/Home) / libs/event-db-manager
+[ulink-volunteer-team-statistics-system-backend](../wiki/modules) / libs/event-db-manager
 
 # libs/event-db-manager
 

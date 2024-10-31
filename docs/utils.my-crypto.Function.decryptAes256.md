@@ -1,4 +1,4 @@
-[ulink-volunteer-team-statistics-system-backend](../wiki/Home) / [utils/my-crypto](../wiki/utils.my-crypto) / decryptAes256
+[ulink-volunteer-team-statistics-system-backend](../wiki/modules) / [utils/my-crypto](../wiki/utils.my-crypto) / decryptAes256
 
 # Function: decryptAes256()
 

@@ -1,4 +1,4 @@
-[ulink-volunteer-team-statistics-system-backend](../wiki/Home) / libs/authentication-manager
+[ulink-volunteer-team-statistics-system-backend](../wiki/modules) / libs/authentication-manager
 
 # libs/authentication-manager
 

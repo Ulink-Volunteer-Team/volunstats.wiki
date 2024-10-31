@@ -1,4 +1,4 @@
-[ulink-volunteer-team-statistics-system-backend](../wiki/Home) / libs/session-manager
+[ulink-volunteer-team-statistics-system-backend](../wiki/modules) / libs/session-manager
 
 # libs/session-manager
 

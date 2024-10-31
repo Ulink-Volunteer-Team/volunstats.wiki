@@ -1,4 +1,4 @@
-[ulink-volunteer-team-statistics-system-backend](../wiki/Home) / [libs/server-apis](../wiki/libs.server-apis) / handleApiRequest
+[ulink-volunteer-team-statistics-system-backend](../wiki/modules) / [libs/server-apis](../wiki/libs.server-apis) / handleApiRequest
 
 # Function: handleApiRequest()
 

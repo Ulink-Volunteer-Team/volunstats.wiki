@@ -1,4 +1,4 @@
-[ulink-volunteer-team-statistics-system-backend](../wiki/Home) / utils/sqlite-wrapper
+[ulink-volunteer-team-statistics-system-backend](../wiki/modules) / utils/sqlite-wrapper
 
 # utils/sqlite-wrapper
 

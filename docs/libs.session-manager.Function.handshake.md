@@ -1,4 +1,4 @@
-[ulink-volunteer-team-statistics-system-backend](../wiki/Home) / [libs/session-manager](../wiki/libs.session-manager) / handshake
+[ulink-volunteer-team-statistics-system-backend](../wiki/modules) / [libs/session-manager](../wiki/libs.session-manager) / handshake
 
 # Function: handshake()
 

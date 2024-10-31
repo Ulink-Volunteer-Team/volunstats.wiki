@@ -1,4 +1,4 @@
-[ulink-volunteer-team-statistics-system-backend](../wiki/Home) / [libs/event-db-manager](../wiki/libs.event-db-manager) / EventDBManager
+[ulink-volunteer-team-statistics-system-backend](../wiki/modules) / [libs/event-db-manager](../wiki/libs.event-db-manager) / EventDBManager
 
 # Class: EventDBManager
 

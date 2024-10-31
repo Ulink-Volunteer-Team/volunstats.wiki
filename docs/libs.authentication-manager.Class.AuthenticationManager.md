@@ -1,4 +1,4 @@
-[ulink-volunteer-team-statistics-system-backend](../wiki/Home) / [libs/authentication-manager](../wiki/libs.authentication-manager) / AuthenticationManager
+[ulink-volunteer-team-statistics-system-backend](../wiki/modules) / [libs/authentication-manager](../wiki/libs.authentication-manager) / AuthenticationManager
 
 # Class: AuthenticationManager
 

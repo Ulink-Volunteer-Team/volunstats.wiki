@@ -1,4 +1,4 @@
-[ulink-volunteer-team-statistics-system-backend](../wiki/Home) / [utils/my-crypto](../wiki/utils.my-crypto) / generateAes256Password
+[ulink-volunteer-team-statistics-system-backend](../wiki/modules) / [utils/my-crypto](../wiki/utils.my-crypto) / generateAes256Password
 
 # Function: generateAes256Password()
 

@@ -1,4 +1,4 @@
-[ulink-volunteer-team-statistics-system-backend](../wiki/Home) / libs/server-apis
+[ulink-volunteer-team-statistics-system-backend](../wiki/modules) / libs/server-apis
 
 # libs/server-apis
 

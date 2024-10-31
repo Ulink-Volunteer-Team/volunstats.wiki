@@ -1,4 +1,4 @@
-[ulink-volunteer-team-statistics-system-backend](../wiki/Home) / utils/death-event
+[ulink-volunteer-team-statistics-system-backend](../wiki/modules) / utils/death-event
 
 # utils/death-event
 

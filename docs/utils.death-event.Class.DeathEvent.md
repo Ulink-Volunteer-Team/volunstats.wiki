@@ -1,4 +1,4 @@
-[ulink-volunteer-team-statistics-system-backend](../wiki/Home) / [utils/death-event](../wiki/utils.death-event) / DeathEvent
+[ulink-volunteer-team-statistics-system-backend](../wiki/modules) / [utils/death-event](../wiki/utils.death-event) / DeathEvent
 
 # Class: DeathEvent
 
