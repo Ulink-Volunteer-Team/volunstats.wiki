@@ -26,13 +26,13 @@ new SessionManger(): SessionManger
 
 ###### Defined in
 
-[src/libs/session-manager.ts:28](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/session-manager.ts#L28)
+[libs/session-manager.ts:40](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/session-manager.ts#L40)
 
 #### Properties
 
 | Property | Modifier | Type | Defined in |
 | ------ | ------ | ------ | ------ |
-| `sessions` | `readonly` | `Map`\<`string`, `SessionInstanceType`\> | [src/libs/session-manager.ts:27](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/session-manager.ts#L27) |
+| `sessions` | `readonly` | `Map`\<`string`, `SessionInstanceType`\> | [libs/session-manager.ts:39](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/session-manager.ts#L39) |
 
 #### Methods
 
@@ -56,22 +56,29 @@ Closes a session by removing it from the session map.
 
 ###### Defined in
 
-[src/libs/session-manager.ts:133](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/session-manager.ts#L133)
+[libs/session-manager.ts:163](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/session-manager.ts#L163)
 
 ##### createSession()
 
 ```ts
-createSession(ip, userPublicKey): string
+createSession(
+   ip, 
+   secure, 
+   userPublicKey?): string
 ```
 
 Creates a new session and stores it in the sessions map.
+Returns the unique session ID generated for the session.
+
+If the session is not encrypted, and the public key is not provided, an error is thrown.
 
 ###### Parameters
 
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `ip` | `string` | The IP address of the client initiating the session. |
-| `userPublicKey` | `string` | The public key of the user for secure communication. |
+| Parameter | Type | Default value | Description |
+| ------ | ------ | ------ | ------ |
+| `ip` | `string` | `undefined` | The IP address of the client initiating the session. |
+| `secure` | `boolean` | `false` | - |
+| `userPublicKey`? | `string` | `undefined` | The public key of the user for secure communication. |
 
 ###### Returns
 
@@ -81,12 +88,12 @@ The unique session ID generated for the session.
 
 ###### Defined in
 
-[src/libs/session-manager.ts:39](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/session-manager.ts#L39)
+[libs/session-manager.ts:54](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/session-manager.ts#L54)
 
 ##### decryptClientData()
 
 ```ts
-decryptClientData<T>(data, sessionID): Partial<T>
+decryptClientData<T>(data, sessionID): any
 ```
 
 Decrypts the given data using the key of the given session ID.
@@ -106,13 +113,13 @@ Decrypts the given data using the key of the given session ID.
 
 ###### Returns
 
-`Partial`\<`T`\>
+`any`
 
 The decrypted data if the session exists, throws an error otherwise.
 
 ###### Defined in
 
-[src/libs/session-manager.ts:98](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/session-manager.ts#L98)
+[libs/session-manager.ts:117](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/session-manager.ts#L117)
 
 ##### encryptClientData()
 
@@ -121,6 +128,8 @@ encryptClientData<T>(data, sessionID): string
 ```
 
 Encrypts the given data using the key of the given session ID.
+If the session is not found, it throws an error.
+If the session is secure, it does not encrypt the data.
 
 ###### Type Parameters
 
@@ -143,7 +152,7 @@ The encrypted data if the session exists, throws an error otherwise.
 
 ###### Defined in
 
-[src/libs/session-manager.ts:117](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/session-manager.ts#L117)
+[libs/session-manager.ts:143](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/session-manager.ts#L143)
 
 ##### getSessionData()
 
@@ -167,7 +176,7 @@ The session data if found, otherwise throws an error.
 
 ###### Defined in
 
-[src/libs/session-manager.ts:74](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/session-manager.ts#L74)
+[libs/session-manager.ts:93](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/session-manager.ts#L93)
 
 ##### getSessionKey()
 
@@ -191,7 +200,7 @@ The encryption key if the session exists, undefined otherwise.
 
 ###### Defined in
 
-[src/libs/session-manager.ts:86](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/session-manager.ts#L86)
+[libs/session-manager.ts:105](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/session-manager.ts#L105)
 
 ##### haveSession()
 
@@ -216,7 +225,7 @@ Whether the session exists.
 
 ###### Defined in
 
-[src/libs/session-manager.ts:59](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/session-manager.ts#L59)
+[libs/session-manager.ts:78](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/session-manager.ts#L78)
 
 ## Functions
 
@@ -225,27 +234,37 @@ Whether the session exists.
 ```ts
 function handshake(
    manager, 
-   userPublicKey, 
-   ip): object
+   ip, 
+   secure, 
+   userPublicKey?): object
 ```
+
+Creates a new session with the given IP and secure status.
 
 #### Parameters
 
-| Parameter | Type |
-| ------ | ------ |
-| `manager` | [`SessionManger`](../wiki/libs.session-manager#sessionmanger) |
-| `userPublicKey` | `string` |
-| `ip` | `string` |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `manager` | [`SessionManger`](../wiki/libs.session-manager#sessionmanger) | The session manager to use. |
+| `ip` | `string` | The IP address of the client. |
+| `secure` | `boolean` | Whether the session should be encrypted. If true, the session key will not be sent to the client. |
+| `userPublicKey`? | `string` | The public key of the client. If secure is true, this must be provided. |
 
 #### Returns
 
 `object`
 
+An object containing the encrypted data to be sent to the client and the ID of the session.
+
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| `data` | `string` | [src/libs/session-manager.ts:21](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/session-manager.ts#L21) |
-| `id` | `string` | [src/libs/session-manager.ts:22](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/session-manager.ts#L22) |
+| `data` | `string` | [libs/session-manager.ts:33](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/session-manager.ts#L33) |
+| `id` | `string` | [libs/session-manager.ts:34](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/session-manager.ts#L34) |
+
+#### Throws
+
+If secure is false and userPublicKey is not provided.
 
 #### Defined in
 
-[src/libs/session-manager.ts:17](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/session-manager.ts#L17)
+[libs/session-manager.ts:29](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/session-manager.ts#L29)

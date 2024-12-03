@@ -26,12 +26,12 @@ An object containing the key and IV, each as a Buffer.
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| `iv` | `Buffer` | [src/utils/my-crypto.ts:25](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/my-crypto.ts#L25) |
-| `key` | `Buffer` | [src/utils/my-crypto.ts:24](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/my-crypto.ts#L24) |
+| `iv` | `Buffer` | [utils/my-crypto.ts:25](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/my-crypto.ts#L25) |
+| `key` | `Buffer` | [utils/my-crypto.ts:24](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/my-crypto.ts#L24) |
 
 #### Defined in
 
-[src/utils/my-crypto.ts:20](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/my-crypto.ts#L20)
+[utils/my-crypto.ts:20](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/my-crypto.ts#L20)
 
 ***
 
@@ -58,7 +58,7 @@ The decrypted data as a UTF-8 string.
 
 #### Defined in
 
-[src/utils/my-crypto.ts:51](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/my-crypto.ts#L51)
+[utils/my-crypto.ts:51](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/my-crypto.ts#L51)
 
 ***
 
@@ -85,7 +85,7 @@ The decrypted data as a UTF-8 string.
 
 #### Defined in
 
-[src/utils/my-crypto.ts:86](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/my-crypto.ts#L86)
+[utils/my-crypto.ts:86](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/my-crypto.ts#L86)
 
 ***
 
@@ -112,7 +112,7 @@ The encrypted data as a base64 encoded string.
 
 #### Defined in
 
-[src/utils/my-crypto.ts:36](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/my-crypto.ts#L36)
+[utils/my-crypto.ts:36](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/my-crypto.ts#L36)
 
 ***
 
@@ -139,7 +139,7 @@ The encrypted data as a base64 encoded string.
 
 #### Defined in
 
-[src/utils/my-crypto.ts:65](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/my-crypto.ts#L65)
+[utils/my-crypto.ts:65](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/my-crypto.ts#L65)
 
 ***
 
@@ -159,7 +159,7 @@ A string consisting of the hexadecimal representation (`<Key><IV>`).
 
 #### Defined in
 
-[src/utils/my-crypto.ts:8](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/my-crypto.ts#L8)
+[utils/my-crypto.ts:8](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/my-crypto.ts#L8)
 
 ***
 
@@ -179,9 +179,9 @@ An object containing the public and private keys, each as a PEM encoded string.
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| `privateKey` | `string` | [src/utils/my-crypto.ts:117](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/my-crypto.ts#L117) |
-| `publicKey` | `string` | [src/utils/my-crypto.ts:117](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/my-crypto.ts#L117) |
+| `privateKey` | `string` | [utils/my-crypto.ts:117](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/my-crypto.ts#L117) |
+| `publicKey` | `string` | [utils/my-crypto.ts:117](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/my-crypto.ts#L117) |
 
 #### Defined in
 
-[src/utils/my-crypto.ts:105](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/my-crypto.ts#L105)
+[utils/my-crypto.ts:105](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/my-crypto.ts#L105)

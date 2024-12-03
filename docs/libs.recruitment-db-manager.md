@@ -35,29 +35,29 @@ Constructs a new RecruitmentDBManager instance.
 
 ###### Defined in
 
-[src/libs/recruitment-db-manager.ts:22](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/recruitment-db-manager.ts#L22)
+[libs/recruitment-db-manager.ts:23](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/recruitment-db-manager.ts#L23)
 
 #### Properties
 
 | Property | Modifier | Type | Default value | Defined in |
 | ------ | ------ | ------ | ------ | ------ |
-| `tableName` | `readonly` | `"recruitment"` | `"recruitment"` | [src/libs/recruitment-db-manager.ts:16](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/recruitment-db-manager.ts#L16) |
+| `tableName` | `readonly` | `"recruitment"` | `"recruitment"` | [libs/recruitment-db-manager.ts:17](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/recruitment-db-manager.ts#L17) |
 
 #### Methods
 
-##### addRecruitment()
+##### addRecruitments()
 
 ```ts
-addRecruitment(recruitment): Promise<RunResult>
+addRecruitments(recruitments): Promise<RunResult>
 ```
 
-Adds a new recruitment to the database.
+Adds new recruitments to the database.
 
 ###### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `recruitment` | `Partial`\<[`RecruitmentDataType`](../wiki/libs.recruitment-db-manager#recruitmentdatatype)\> | A partial RecruitmentDataType object to be inserted. The id field is automatically generated. |
+| `recruitments` | `Partial`\<[`RecruitmentDataType`](../wiki/libs.recruitment-db-manager#recruitmentdatatype)\>[] | An array of partial RecruitmentDataType objects to be inserted. The id field is automatically generated. |
 
 ###### Returns
 
@@ -67,12 +67,54 @@ The result of the insert command.
 
 ###### Defined in
 
-[src/libs/recruitment-db-manager.ts:63](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/recruitment-db-manager.ts#L63)
+[libs/recruitment-db-manager.ts:64](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/recruitment-db-manager.ts#L64)
 
-##### fuzzySearch()
+##### getAllRecruitmentInfo()
 
 ```ts
-fuzzySearch(fields, search): Promise<RecruitmentDataType[]>
+getAllRecruitmentInfo(): Promise<object[]>
+```
+
+Gets all recruitment info.
+
+###### Returns
+
+`Promise`\<`object`[]\>
+
+An array of objects with only the `id` and `eventName` fields.
+
+###### Defined in
+
+[libs/recruitment-db-manager.ts:189](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/recruitment-db-manager.ts#L189)
+
+##### getRecruitmentByID()
+
+```ts
+getRecruitmentByID(id): Promise<undefined | RecruitmentDataType>
+```
+
+Gets a recruitment by id.
+
+###### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `id` | `string` | The id of the recruitment. |
+
+###### Returns
+
+`Promise`\<`undefined` \| [`RecruitmentDataType`](../wiki/libs.recruitment-db-manager#recruitmentdatatype)\>
+
+The recruitment with the given id, or undefined if it does not exist.
+
+###### Defined in
+
+[libs/recruitment-db-manager.ts:82](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/recruitment-db-manager.ts#L82)
+
+##### getRecruitmentsByFuzzySearch()
+
+```ts
+getRecruitmentsByFuzzySearch(fields, search): Promise<RecruitmentDataType[]>
 ```
 
 Searches for recruitments based on the given fields and search strings.
@@ -94,36 +136,12 @@ An array of RecruitmentDataType objects that match the search criteria.
 
 ###### Defined in
 
-[src/libs/recruitment-db-manager.ts:134](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/recruitment-db-manager.ts#L134)
+[libs/recruitment-db-manager.ts:148](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/recruitment-db-manager.ts#L148)
 
-##### getRecruitment()
-
-```ts
-getRecruitment(id): Promise<RecruitmentDataType>
-```
-
-Gets a recruitment by id.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `id` | `string` | The id of the recruitment. |
-
-###### Returns
-
-`Promise`\<[`RecruitmentDataType`](../wiki/libs.recruitment-db-manager#recruitmentdatatype)\>
-
-The recruitment with the given id, or undefined if it does not exist.
-
-###### Defined in
-
-[src/libs/recruitment-db-manager.ts:81](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/recruitment-db-manager.ts#L81)
-
-##### haveRecruitment()
+##### haveRecruitmentWithID()
 
 ```ts
-haveRecruitment(id): Promise<boolean>
+haveRecruitmentWithID(id): Promise<boolean>
 ```
 
 Checks if a recruitment with the given id exists in the database.
@@ -142,21 +160,23 @@ Whether a recruitment with the given id exists
 
 ###### Defined in
 
-[src/libs/recruitment-db-manager.ts:95](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/recruitment-db-manager.ts#L95)
+[libs/recruitment-db-manager.ts:97](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/recruitment-db-manager.ts#L97)
 
-##### removeRecruitment()
+##### removeRecruitments()
 
 ```ts
-removeRecruitment(id): Promise<RunResult>
+removeRecruitments(ids): Promise<RunResult>
 ```
 
-Deletes a recruitment from the database.
+Deletes recruitments from the database by their IDs.
+
+**THE DATA RELATED IN THE EVENT TABLE SHOULD BE DELETED IN ADVANCE!**
 
 ###### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `id` | `string` | The id of the recruitment to delete. |
+| `ids` | `string`[] | The IDs of the recruitments to delete. |
 
 ###### Returns
 
@@ -166,40 +186,39 @@ The result of the delete command.
 
 ###### Throws
 
-If the recruitment with the given id does not exist.
+If any recruitment with the given id does not exist.
 
 ###### Defined in
 
-[src/libs/recruitment-db-manager.ts:149](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/recruitment-db-manager.ts#L149)
+[libs/recruitment-db-manager.ts:165](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/recruitment-db-manager.ts#L165)
 
-##### updateRecruitment()
+##### updateRecruitments()
 
 ```ts
-updateRecruitment(id, recruitment): Promise<RunResult>
+updateRecruitments(records): Promise<RunResult>
 ```
 
-Updates the recruitment data for a given id.
+Updates the recruitment data for multiple records.
 
 ###### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `id` | `string` | The id of the recruitment to update. |
-| `recruitment` | `Partial`\<[`RecruitmentDataType`](../wiki/libs.recruitment-db-manager#recruitmentdatatype)\> | A partial RecruitmentDataType object containing the fields to update. |
+| `records` | `Partial`\<[`RecruitmentDataType`](../wiki/libs.recruitment-db-manager#recruitmentdatatype)\>[] | An array of partial RecruitmentDataType objects containing the fields to update. |
 
 ###### Returns
 
 `Promise`\<`RunResult`\>
 
-The result of the update command.
+A single RunResult object representing the result of the update command.
 
 ###### Throws
 
-If the recruitment with the given id does not exist.
+If any of the recruitments with the given id do not exist.
 
 ###### Defined in
 
-[src/libs/recruitment-db-manager.ts:112](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/recruitment-db-manager.ts#L112)
+[libs/recruitment-db-manager.ts:113](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/recruitment-db-manager.ts#L113)
 
 ## Type Aliases
 
@@ -213,14 +232,14 @@ type RecruitmentDataType: object;
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| `additionalNotes` | `string` | [src/libs/recruitment-db-manager.ts:11](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/recruitment-db-manager.ts#L11) |
-| `department` | `string` | [src/libs/recruitment-db-manager.ts:6](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/recruitment-db-manager.ts#L6) |
-| `eventName` | `string` | [src/libs/recruitment-db-manager.ts:8](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/recruitment-db-manager.ts#L8) |
-| `eventTime` | `number` | [src/libs/recruitment-db-manager.ts:9](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/recruitment-db-manager.ts#L9) |
-| `formFilledBy` | `string` | [src/libs/recruitment-db-manager.ts:7](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/recruitment-db-manager.ts#L7) |
-| `id` | `string` | [src/libs/recruitment-db-manager.ts:5](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/recruitment-db-manager.ts#L5) |
-| `volunteerHours` | `number` | [src/libs/recruitment-db-manager.ts:10](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/recruitment-db-manager.ts#L10) |
+| `additionalNotes` | `string` | [libs/recruitment-db-manager.ts:12](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/recruitment-db-manager.ts#L12) |
+| `department` | `string` | [libs/recruitment-db-manager.ts:7](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/recruitment-db-manager.ts#L7) |
+| `eventName` | `string` | [libs/recruitment-db-manager.ts:9](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/recruitment-db-manager.ts#L9) |
+| `eventTime` | `number` | [libs/recruitment-db-manager.ts:10](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/recruitment-db-manager.ts#L10) |
+| `formFilledBy` | `string` | [libs/recruitment-db-manager.ts:8](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/recruitment-db-manager.ts#L8) |
+| `id` | `string` | [libs/recruitment-db-manager.ts:6](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/recruitment-db-manager.ts#L6) |
+| `volunteerHours` | `number` | [libs/recruitment-db-manager.ts:11](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/recruitment-db-manager.ts#L11) |
 
 #### Defined in
 
-[src/libs/recruitment-db-manager.ts:4](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/recruitment-db-manager.ts#L4)
+[libs/recruitment-db-manager.ts:5](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/recruitment-db-manager.ts#L5)

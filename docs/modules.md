@@ -4,14 +4,22 @@
 
 | Module | Description |
 | ------ | ------ |
+| [api](../wiki/api) | - |
+| [api/authentication](../wiki/api.authentication) | - |
+| [api/base](../wiki/api.base) | - |
+| [api/events](../wiki/api.events) | - |
+| [api/recruitment](../wiki/api.recruitment) | - |
+| [api/students](../wiki/api.students) | - |
 | [index](../wiki/index) | - |
-| [libs/api-schema](../wiki/libs.api-schema) | - |
 | [libs/authentication-manager](../wiki/libs.authentication-manager) | - |
 | [libs/event-db-manager](../wiki/libs.event-db-manager) | - |
 | [libs/recruitment-db-manager](../wiki/libs.recruitment-db-manager) | - |
-| [libs/server-apis](../wiki/libs.server-apis) | - |
 | [libs/session-manager](../wiki/libs.session-manager) | - |
 | [libs/student-db-manager](../wiki/libs.student-db-manager) | - |
+| [utils/config-provider](../wiki/utils.config-provider) | - |
 | [utils/death-event](../wiki/utils.death-event) | - |
 | [utils/my-crypto](../wiki/utils.my-crypto) | - |
+| [utils/my-fs](../wiki/utils.my-fs) | - |
 | [utils/sqlite-wrapper](../wiki/utils.sqlite-wrapper) | - |
+| [utils/static-provider](../wiki/utils.static-provider) | - |
+| [utils/turnstile](../wiki/utils.turnstile) | - |

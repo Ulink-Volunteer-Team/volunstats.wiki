@@ -35,44 +35,20 @@ Constructs a new StudentDBManager instance.
 
 ###### Defined in
 
-[src/libs/student-db-manager.ts:17](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/student-db-manager.ts#L17)
+[libs/student-db-manager.ts:17](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/student-db-manager.ts#L17)
 
 #### Properties
 
 | Property | Modifier | Type | Default value | Defined in |
 | ------ | ------ | ------ | ------ | ------ |
-| `tableName` | `readonly` | `"students"` | `"students"` | [src/libs/student-db-manager.ts:11](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/student-db-manager.ts#L11) |
+| `tableName` | `readonly` | `"students"` | `"students"` | [libs/student-db-manager.ts:11](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/student-db-manager.ts#L11) |
 
 #### Methods
 
-##### addStudent()
+##### addStudents()
 
 ```ts
-addStudent(student): Promise<RunResult>
-```
-
-Adds a new student with the given information to the database.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `student` | [`StudentType`](../wiki/libs.student-db-manager#studenttype) | An object with the student's information: id and name. |
-
-###### Returns
-
-`Promise`\<`RunResult`\>
-
-The row ID of the newly inserted student.
-
-###### Defined in
-
-[src/libs/student-db-manager.ts:38](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/student-db-manager.ts#L38)
-
-##### addStudentsBulk()
-
-```ts
-addStudentsBulk(students): Promise<RunResult>
+addStudents(students): Promise<RunResult>
 ```
 
 Adds multiple students to the database in a single operation.
@@ -95,36 +71,30 @@ An error if any of the students already exist in the database.
 
 ###### Defined in
 
-[src/libs/student-db-manager.ts:49](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/student-db-manager.ts#L49)
+[libs/student-db-manager.ts:39](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/student-db-manager.ts#L39)
 
-##### findById()
+##### getAllStudents()
 
 ```ts
-findById(id): Promise<undefined | StudentType>
+getAllStudents(): Promise<StudentType[]>
 ```
 
-Finds a student by their ID and returns them.
-
-###### Parameters
-
-| Parameter | Type | Description |
-| ------ | ------ | ------ |
-| `id` | `string` | The ID of the student to find. |
+Retrieves all students from the database.
 
 ###### Returns
 
-`Promise`\<`undefined` \| [`StudentType`](../wiki/libs.student-db-manager#studenttype)\>
+`Promise`\<[`StudentType`](../wiki/libs.student-db-manager#studenttype)[]\>
 
-The student if found, otherwise undefined.
+A promise that resolves to an array of all student objects, each containing an id and name.
 
 ###### Defined in
 
-[src/libs/student-db-manager.ts:117](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/student-db-manager.ts#L117)
+[libs/student-db-manager.ts:151](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/student-db-manager.ts#L151)
 
-##### fuzzySearchStudent()
+##### getStudentByFuzzySearch()
 
 ```ts
-fuzzySearchStudent(name): Promise<StudentType[]>
+getStudentByFuzzySearch(name): Promise<StudentType[]>
 ```
 
 Performs a fuzzy search for students whose names match the *given pattern*.
@@ -143,37 +113,36 @@ An array of students with names matching the pattern.
 
 ###### Defined in
 
-[src/libs/student-db-manager.ts:132](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/student-db-manager.ts#L132)
+[libs/student-db-manager.ts:138](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/student-db-manager.ts#L138)
 
-##### getStudents()
+##### getStudentByID()
 
 ```ts
-getStudents(num, offset): Promise<StudentType[]>
+getStudentByID(id): Promise<undefined | StudentType>
 ```
 
-Retrieves a list of students from the database.
+Finds a student by their ID and returns them.
 
 ###### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `num` | `number` | The maximum number of students to retrieve. |
-| `offset` | `number` | The number of students to skip before starting to collect the result set. |
+| `id` | `string` | The ID of the student to find. |
 
 ###### Returns
 
-`Promise`\<[`StudentType`](../wiki/libs.student-db-manager#studenttype)[]\>
+`Promise`\<`undefined` \| [`StudentType`](../wiki/libs.student-db-manager#studenttype)\>
 
-A promise that resolves to an array of students.
+The student if found, otherwise undefined.
 
 ###### Defined in
 
-[src/libs/student-db-manager.ts:93](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/student-db-manager.ts#L93)
+[libs/student-db-manager.ts:123](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/student-db-manager.ts#L123)
 
-##### haveStudentID()
+##### haveStudentWithID()
 
 ```ts
-haveStudentID(id): Promise<boolean>
+haveStudentWithID(id): Promise<boolean>
 ```
 
 Checks if a student exists with the given ID.
@@ -192,12 +161,12 @@ Whether a student with the given ID exists.
 
 ###### Defined in
 
-[src/libs/student-db-manager.ts:102](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/student-db-manager.ts#L102)
+[libs/student-db-manager.ts:108](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/student-db-manager.ts#L108)
 
-##### removeStudent()
+##### removeStudents()
 
 ```ts
-removeStudent(id): Promise<RunResult>
+removeStudents(ids): Promise<RunResult>
 ```
 
 Removes a student from the database by their ID.
@@ -206,7 +175,7 @@ Removes a student from the database by their ID.
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `id` | `string` | The ID of the student to remove. |
+| `ids` | `string`[] | The IDs of the students to remove. |
 
 ###### Returns
 
@@ -214,22 +183,21 @@ Removes a student from the database by their ID.
 
 ###### Defined in
 
-[src/libs/student-db-manager.ts:60](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/student-db-manager.ts#L60)
+[libs/student-db-manager.ts:59](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/student-db-manager.ts#L59)
 
-##### updateStudent()
+##### updateStudents()
 
 ```ts
-updateStudent(id, name): Promise<RunResult>
+updateStudents(students): Promise<RunResult>
 ```
 
-Updates the name of a student with the given ID.
+Updates the names of multiple students in a single operation.
 
 ###### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `id` | `string` | The ID of the student to update. |
-| `name` | `string` | The new name of the student. |
+| `students` | [`StudentType`](../wiki/libs.student-db-manager#studenttype)[] | An object with student IDs as keys and the new names as values. |
 
 ###### Returns
 
@@ -239,7 +207,7 @@ The number of rows changed.
 
 ###### Defined in
 
-[src/libs/student-db-manager.ts:76](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/student-db-manager.ts#L76)
+[libs/student-db-manager.ts:84](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/student-db-manager.ts#L84)
 
 ## Type Aliases
 
@@ -253,9 +221,9 @@ type StudentType: object;
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| `id` | `string` | [src/libs/student-db-manager.ts:5](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/student-db-manager.ts#L5) |
-| `name` | `string` | [src/libs/student-db-manager.ts:6](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/student-db-manager.ts#L6) |
+| `id` | `string` | [libs/student-db-manager.ts:5](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/student-db-manager.ts#L5) |
+| `name` | `string` | [libs/student-db-manager.ts:6](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/student-db-manager.ts#L6) |
 
 #### Defined in
 
-[src/libs/student-db-manager.ts:4](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/student-db-manager.ts#L4)
+[libs/student-db-manager.ts:4](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/student-db-manager.ts#L4)

@@ -39,17 +39,17 @@ new DatabaseWrapper(
 
 ###### Defined in
 
-[src/utils/sqlite-wrapper.ts:71](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L71)
+[utils/sqlite-wrapper.ts:73](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L73)
 
 #### Properties
 
 | Property | Modifier | Type | Default value | Defined in |
 | ------ | ------ | ------ | ------ | ------ |
-| `cacheRecordMaximum` | `readonly` | `number` | `512` | [src/utils/sqlite-wrapper.ts:61](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L61) |
-| `db` | `readonly` | `Database` | `undefined` | [src/utils/sqlite-wrapper.ts:57](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L57) |
-| `dbPath` | `readonly` | `string` | `undefined` | [src/utils/sqlite-wrapper.ts:59](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L59) |
-| `deathEvent` | `readonly` | [`DeathEvent`](../wiki/utils.death-event#deathevent) | `undefined` | [src/utils/sqlite-wrapper.ts:63](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L63) |
-| `logger` | `readonly` | [`Logger`](../wiki/utils.sqlite-wrapper#logger) | `undefined` | [src/utils/sqlite-wrapper.ts:60](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L60) |
+| `cacheRecordMaximum` | `readonly` | `number` | `512` | [utils/sqlite-wrapper.ts:63](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L63) |
+| `db` | `readonly` | `Database` | `undefined` | [utils/sqlite-wrapper.ts:59](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L59) |
+| `dbPath` | `readonly` | `string` | `undefined` | [utils/sqlite-wrapper.ts:61](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L61) |
+| `deathEvent` | `readonly` | [`DeathEvent`](../wiki/utils.death-event#deathevent) | `undefined` | [utils/sqlite-wrapper.ts:65](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L65) |
+| `logger` | `readonly` | [`Logger`](../wiki/utils.sqlite-wrapper#logger) | `undefined` | [utils/sqlite-wrapper.ts:62](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L62) |
 
 #### Methods
 
@@ -73,7 +73,7 @@ If there is an error beginning the transaction.
 
 ###### Defined in
 
-[src/utils/sqlite-wrapper.ts:356](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L356)
+[utils/sqlite-wrapper.ts:373](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L373)
 
 ##### close()
 
@@ -93,7 +93,7 @@ If there is an error closing the database.
 
 ###### Defined in
 
-[src/utils/sqlite-wrapper.ts:402](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L402)
+[utils/sqlite-wrapper.ts:419](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L419)
 
 ##### commitTransaction()
 
@@ -115,7 +115,7 @@ If there is an error committing the transaction.
 
 ###### Defined in
 
-[src/utils/sqlite-wrapper.ts:372](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L372)
+[utils/sqlite-wrapper.ts:389](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L389)
 
 ##### delete()
 
@@ -142,7 +142,7 @@ If there is an error deleting the data.
 
 ###### Defined in
 
-[src/utils/sqlite-wrapper.ts:332](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L332)
+[utils/sqlite-wrapper.ts:349](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L349)
 
 ##### deleteTable()
 
@@ -168,12 +168,15 @@ If the table does not exist or if there is an error deleting the table.
 
 ###### Defined in
 
-[src/utils/sqlite-wrapper.ts:138](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L138)
+[utils/sqlite-wrapper.ts:151](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L151)
 
 ##### insert()
 
 ```ts
-insert(tableName, dataFrame): Promise<RunResult>
+insert(
+   tableName, 
+   dataFrame, 
+options): Promise<RunResult>
 ```
 
 Inserts a new row into the table.
@@ -184,6 +187,10 @@ Inserts a new row into the table.
 | ------ | ------ | ------ |
 | `tableName` | `string` | The name of the table to insert into. |
 | `dataFrame` | [`TableFrameDataType`](../wiki/utils.sqlite-wrapper#tableframedatatype)[] | An object with the column names as keys and the values to insert as values. |
+| `options` | `object` | - |
+| `options.conflict`? | `object` | - |
+| `options.conflict.action` | \| `"ROLLBACK"` \| `"FAIL"` \| `"NOTHING"` \| `"UPDATE"` \| `"IGNORE"` \| `"REPLACE"` | - |
+| `options.conflict.key`? | `string` | - |
 
 ###### Returns
 
@@ -195,7 +202,27 @@ If there is an error inserting the data.
 
 ###### Defined in
 
-[src/utils/sqlite-wrapper.ts:270](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L270)
+[utils/sqlite-wrapper.ts:283](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L283)
+
+##### isTableExist()
+
+```ts
+isTableExist(tableName): Promise<boolean>
+```
+
+###### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `tableName` | `string` |
+
+###### Returns
+
+`Promise`\<`boolean`\>
+
+###### Defined in
+
+[utils/sqlite-wrapper.ts:104](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L104)
 
 ##### prepareTable()
 
@@ -216,7 +243,7 @@ prepareTable(tableName, frame): Promise<void>
 
 ###### Defined in
 
-[src/utils/sqlite-wrapper.ts:107](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L107)
+[utils/sqlite-wrapper.ts:120](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L120)
 
 ##### rollbackTransaction()
 
@@ -238,7 +265,7 @@ If there is an error rolling back the transaction.
 
 ###### Defined in
 
-[src/utils/sqlite-wrapper.ts:388](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L388)
+[utils/sqlite-wrapper.ts:405](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L405)
 
 ##### select()
 
@@ -281,7 +308,7 @@ If there is an error fetching the filtered data.
 
 ###### Defined in
 
-[src/utils/sqlite-wrapper.ts:232](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L232)
+[utils/sqlite-wrapper.ts:245](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L245)
 
 ##### update()
 
@@ -312,7 +339,7 @@ If there is an error updating the data.
 
 ###### Defined in
 
-[src/utils/sqlite-wrapper.ts:301](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L301)
+[utils/sqlite-wrapper.ts:318](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L318)
 
 ## Type Aliases
 
@@ -324,7 +351,7 @@ type AvailableDataTypeType: string | number | boolean | null;
 
 #### Defined in
 
-[src/utils/sqlite-wrapper.ts:4](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L4)
+[utils/sqlite-wrapper.ts:5](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L5)
 
 ***
 
@@ -341,7 +368,7 @@ type DataTypesSqlType:
 
 #### Defined in
 
-[src/utils/sqlite-wrapper.ts:22](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L22)
+[utils/sqlite-wrapper.ts:23](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L23)
 
 ***
 
@@ -355,12 +382,12 @@ type Logger: object;
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| `error` | (`message`) => `void` | [src/utils/sqlite-wrapper.ts:19](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L19) |
-| `info` | (`message`) => `void` | [src/utils/sqlite-wrapper.ts:18](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L18) |
+| `error` | (`message`) => `void` | [utils/sqlite-wrapper.ts:20](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L20) |
+| `info` | (`message`) => `void` | [utils/sqlite-wrapper.ts:19](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L19) |
 
 #### Defined in
 
-[src/utils/sqlite-wrapper.ts:17](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L17)
+[utils/sqlite-wrapper.ts:18](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L18)
 
 ***
 
@@ -376,7 +403,7 @@ type TableFrameDataType: object;
 
 #### Defined in
 
-[src/utils/sqlite-wrapper.ts:45](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L45)
+[utils/sqlite-wrapper.ts:46](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L46)
 
 ***
 
@@ -392,7 +419,7 @@ type TableFrameInitType: object;
 
 #### Defined in
 
-[src/utils/sqlite-wrapper.ts:25](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L25)
+[utils/sqlite-wrapper.ts:26](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L26)
 
 ***
 
@@ -406,14 +433,14 @@ type WhereConditionItemType: object;
 
 | Name | Type | Description | Defined in |
 | ------ | ------ | ------ | ------ |
-| `compared` | [`AvailableDataTypeType`](../wiki/utils.sqlite-wrapper#availabledatatypetype) | The compared value | [src/utils/sqlite-wrapper.ts:12](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L12) |
-| `key` | `string` | The column name | [src/utils/sqlite-wrapper.ts:8](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L8) |
-| `logicalOperator` | `"AND"` \| `"OR"` | The logical operator. it will be ignored if its item comes first in the expression | [src/utils/sqlite-wrapper.ts:14](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L14) |
-| `operator` | \| `"="` \| `">"` \| `"<"` \| `">="` \| `"<="` \| `"!="` \| `"LIKE"` | The comparison operator | [src/utils/sqlite-wrapper.ts:10](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L10) |
+| `compared` | [`AvailableDataTypeType`](../wiki/utils.sqlite-wrapper#availabledatatypetype) | The compared value | [utils/sqlite-wrapper.ts:13](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L13) |
+| `key` | `string` | The column name | [utils/sqlite-wrapper.ts:9](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L9) |
+| `logicalOperator` | `"AND"` \| `"OR"` | The logical operator. it will be ignored if its item comes first in the expression | [utils/sqlite-wrapper.ts:15](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L15) |
+| `operator` | \| `"="` \| `">"` \| `"<"` \| `">="` \| `"<="` \| `"!="` \| `"LIKE"` | The comparison operator | [utils/sqlite-wrapper.ts:11](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L11) |
 
 #### Defined in
 
-[src/utils/sqlite-wrapper.ts:6](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L6)
+[utils/sqlite-wrapper.ts:7](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L7)
 
 ## Variables
 
@@ -425,4 +452,4 @@ const DataTypeItems: string[];
 
 #### Defined in
 
-[src/utils/sqlite-wrapper.ts:23](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L23)
+[utils/sqlite-wrapper.ts:24](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/sqlite-wrapper.ts#L24)

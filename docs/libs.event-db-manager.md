@@ -39,52 +39,173 @@ Constructs a new EventDBManager instance.
 
 ###### Defined in
 
-[src/libs/event-db-manager.ts:16](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L16)
+[libs/event-db-manager.ts:18](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L18)
 
 #### Properties
 
 | Property | Modifier | Type | Default value | Defined in |
 | ------ | ------ | ------ | ------ | ------ |
-| `db` | `public` | [`DatabaseWrapper`](../wiki/utils.sqlite-wrapper#databasewrapper) | `undefined` | [src/libs/event-db-manager.ts:6](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L6) |
-| `recruitmentDB` | `public` | [`RecruitmentDBManager`](../wiki/libs.recruitment-db-manager#recruitmentdbmanager) | `undefined` | [src/libs/event-db-manager.ts:8](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L8) |
-| `studentDB` | `public` | [`StudentDBManager`](../wiki/libs.student-db-manager#studentdbmanager) | `undefined` | [src/libs/event-db-manager.ts:7](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L7) |
-| `tableName` | `readonly` | `"event"` | `"event"` | [src/libs/event-db-manager.ts:9](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L9) |
+| `db` | `public` | [`DatabaseWrapper`](../wiki/utils.sqlite-wrapper#databasewrapper) | `undefined` | [libs/event-db-manager.ts:8](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L8) |
+| `recruitmentDB` | `public` | [`RecruitmentDBManager`](../wiki/libs.recruitment-db-manager#recruitmentdbmanager) | `undefined` | [libs/event-db-manager.ts:10](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L10) |
+| `studentDB` | `public` | [`StudentDBManager`](../wiki/libs.student-db-manager#studentdbmanager) | `undefined` | [libs/event-db-manager.ts:9](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L9) |
+| `tableName` | `readonly` | `"event"` | `"event"` | [libs/event-db-manager.ts:11](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L11) |
 
 #### Methods
 
-##### addRecord()
+##### addRecords()
 
 ```ts
-addRecord(studentID, eventID): Promise<RunResult>
+addRecords(records): Promise<object>
 ```
 
-Adds a record to the Event table representing the given student volunteering for the given event.
+Adds multiple event records associating students with events to the database.
 
 ###### Parameters
 
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
-| `studentID` | `string` | The ID of the student volunteering for the event. |
-| `eventID` | `string` | The ID of the event. |
+| `records` | `object`[] | An array of objects, each containing a studentID and an eventID representing the association to be added. |
+
+###### Returns
+
+`Promise`\<`object`\>
+
+A promise that resolves to an object containing the number of changes
+         made and the ID of the last inserted row.
+
+| Name | Type | Defined in |
+| ------ | ------ | ------ |
+| `changes` | `number` | [libs/event-db-manager.ts:61](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L61) |
+| `lastInsertRowid` | `number` \| `bigint` | [libs/event-db-manager.ts:62](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L62) |
+
+###### Throws
+
+An error if any of the student or event IDs do not exist in their
+        respective databases.
+
+###### Defined in
+
+[libs/event-db-manager.ts:44](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L44)
+
+##### calculateVolunteerHour()
+
+```ts
+calculateVolunteerHour(studentID, beginTime): Promise<number>
+```
+
+Calculates the total volunteer hours for a given student starting from a specific time.
+
+###### Parameters
+
+| Parameter | Type | Default value | Description |
+| ------ | ------ | ------ | ------ |
+| `studentID` | `string` | `undefined` | The ID of the student whose volunteer hours are to be calculated. |
+| `beginTime` | `number` | `0` | The starting time (in milliseconds) from which to calculate the volunteer hours. Defaults to 0. |
+
+###### Returns
+
+`Promise`\<`number`\>
+
+A promise that resolves to the total number of volunteer hours.
+
+###### Defined in
+
+[libs/event-db-manager.ts:147](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L147)
+
+##### deleteRecords()
+
+```ts
+deleteRecords(records): Promise<object>
+```
+
+Deletes records from the Event table for the given student and event ID pairs.
+
+###### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `records` | `object`[] | An array of objects each containing a studentID and an eventID representing the records to be deleted. |
+
+###### Returns
+
+`Promise`\<`object`\>
+
+A promise that resolves to a RunResult object representing the result of the deletion
+operation, or rejects with a warning message if any student or event does not exist.
+
+| Name | Type | Defined in |
+| ------ | ------ | ------ |
+| `changes` | `number` | [libs/event-db-manager.ts:229](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L229) |
+| `lastInsertRowid` | `number` \| `bigint` | [libs/event-db-manager.ts:230](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L230) |
+
+###### Throws
+
+An error if any student or event associated with the given IDs does not exist in the database.
+
+###### Defined in
+
+[libs/event-db-manager.ts:203](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L203)
+
+##### deleteRecordsByEventID()
+
+```ts
+deleteRecordsByEventID(eventID): Promise<RunResult>
+```
+
+Deletes all records associated with the given event ID.
+
+###### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `eventID` | `string` | The ID of the event whose records are to be deleted. |
 
 ###### Returns
 
 `Promise`\<`RunResult`\>
 
-The result of the database insertion operation.
+A promise that resolves to a RunResult object representing the result of the deletion operation.
 
 ###### Throws
 
-An error if the student or event does not exist in the database.
+An error if the event does not exist in the database.
 
 ###### Defined in
 
-[src/libs/event-db-manager.ts:38](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L38)
+[libs/event-db-manager.ts:183](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L183)
 
-##### getEventIDsByStudentID()
+##### deleteRecordsByStudentID()
 
 ```ts
-getEventIDsByStudentID(studentID): Promise<string[]>
+deleteRecordsByStudentID(studentID): Promise<RunResult>
+```
+
+Deletes all records associated with the given student ID.
+
+###### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `studentID` | `string` | The ID of the student whose records are to be deleted. |
+
+###### Returns
+
+`Promise`\<`RunResult`\>
+
+A promise that resolves to a RunResult object representing the result of the deletion operation.
+
+###### Throws
+
+An error if the student does not exist in the database.
+
+###### Defined in
+
+[libs/event-db-manager.ts:165](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L165)
+
+##### getRecruitmentIDsByStudentID()
+
+```ts
+getRecruitmentIDsByStudentID(studentID): Promise<string[]>
 ```
 
 Retrieves a list of event IDs of events that the given student is volunteering for.
@@ -107,12 +228,12 @@ An error if the student does not exist in the database.
 
 ###### Defined in
 
-[src/libs/event-db-manager.ts:69](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L69)
+[libs/event-db-manager.ts:131](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L131)
 
-##### getStudentIDsByEventID()
+##### getStudentIDsByRecruitmentID()
 
 ```ts
-getStudentIDsByEventID(eventID): Promise<string[]>
+getStudentIDsByRecruitmentID(eventID): Promise<string[]>
 ```
 
 Retrieves a list of student IDs of students volunteering for the given event.
@@ -135,4 +256,58 @@ An error if the event does not exist in the database.
 
 ###### Defined in
 
-[src/libs/event-db-manager.ts:53](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L53)
+[libs/event-db-manager.ts:115](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L115)
+
+##### updateEventsOfAStudent()
+
+```ts
+updateEventsOfAStudent(studentID, eventIDs): Promise<void>
+```
+
+Updates the events associated with a specific student by adding new events and removing old ones.
+
+###### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `studentID` | `string` | The ID of the student whose events are being updated. |
+| `eventIDs` | `string`[] | An array of event IDs that the student should be associated with. |
+
+###### Returns
+
+`Promise`\<`void`\>
+
+###### Throws
+
+An error if updating the events fails.
+
+###### Defined in
+
+[libs/event-db-manager.ts:73](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L73)
+
+##### updateStudentsOfAnEvent()
+
+```ts
+updateStudentsOfAnEvent(eventID, studentIDs): Promise<void>
+```
+
+Updates the students associated with a specific event by adding new students and removing old ones.
+
+###### Parameters
+
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `eventID` | `string` | The ID of the event whose students are being updated. |
+| `studentIDs` | `string`[] | An array of student IDs that the event should be associated with. |
+
+###### Returns
+
+`Promise`\<`void`\>
+
+###### Throws
+
+An error if updating the students fails.
+
+###### Defined in
+
+[libs/event-db-manager.ts:94](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L94)

@@ -17,7 +17,10 @@ Renames and re-exports [AuthenticationManager](../wiki/libs.authentication-manag
 ##### new AuthenticationManager()
 
 ```ts
-new AuthenticationManager(db, initCallback?): AuthenticationManager
+new AuthenticationManager(
+   db, 
+   initCallback?, 
+   config?): AuthenticationManager
 ```
 
 Constructs a new AuthenticationManager instance.
@@ -28,6 +31,7 @@ Constructs a new AuthenticationManager instance.
 | ------ | ------ | ------ |
 | `db` | [`DatabaseWrapper`](../wiki/utils.sqlite-wrapper#databasewrapper) | The DatabaseWrapper instance to be used for database operations. |
 | `initCallback`? | () => `void` | A callback function to be called after the database table is ready. |
+| `config`? | `Partial`\<`AuthenticationManagerConfig`\> | - |
 
 ###### Returns
 
@@ -35,14 +39,14 @@ Constructs a new AuthenticationManager instance.
 
 ###### Defined in
 
-[src/libs/authentication-manager.ts:23](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/authentication-manager.ts#L23)
+[libs/authentication-manager.ts:46](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/authentication-manager.ts#L46)
 
 #### Properties
 
 | Property | Modifier | Type | Default value | Defined in |
 | ------ | ------ | ------ | ------ | ------ |
-| `db` | `public` | [`DatabaseWrapper`](../wiki/utils.sqlite-wrapper#databasewrapper) | `undefined` | [src/libs/authentication-manager.ts:14](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/authentication-manager.ts#L14) |
-| `tableName` | `readonly` | `"authentication"` | `"authentication"` | [src/libs/authentication-manager.ts:16](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/authentication-manager.ts#L16) |
+| `db` | `public` | [`DatabaseWrapper`](../wiki/utils.sqlite-wrapper#databasewrapper) | `undefined` | [libs/authentication-manager.ts:33](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/authentication-manager.ts#L33) |
+| `tableName` | `readonly` | `"authentication"` | `"authentication"` | [libs/authentication-manager.ts:39](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/authentication-manager.ts#L39) |
 
 #### Methods
 
@@ -52,7 +56,8 @@ Constructs a new AuthenticationManager instance.
 addUser(
    id, 
    password, 
-permissions): Promise<void>
+   permissions, 
+turnstileToken): Promise<void>
 ```
 
 Adds a new user to the database with a hashed password.
@@ -64,6 +69,7 @@ Adds a new user to the database with a hashed password.
 | `id` | `string` | The id to add |
 | `password` | `string` | The plain-text password |
 | `permissions` | `string` | The permission of the user (not implemented) |
+| `turnstileToken` | `string` | - |
 
 ###### Returns
 
@@ -71,7 +77,7 @@ Adds a new user to the database with a hashed password.
 
 ###### Defined in
 
-[src/libs/authentication-manager.ts:152](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/authentication-manager.ts#L152)
+[libs/authentication-manager.ts:186](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/authentication-manager.ts#L186)
 
 ##### deleteUser()
 
@@ -93,7 +99,7 @@ Deletes a user from the database.
 
 ###### Defined in
 
-[src/libs/authentication-manager.ts:177](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/authentication-manager.ts#L177)
+[libs/authentication-manager.ts:212](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/authentication-manager.ts#L212)
 
 ##### generateHash()
 
@@ -117,22 +123,21 @@ Hashed password
 
 ###### Defined in
 
-[src/libs/authentication-manager.ts:48](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/authentication-manager.ts#L48)
+[libs/authentication-manager.ts:82](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/authentication-manager.ts#L82)
 
 ##### generateToken()
 
 ```ts
-generateToken(payload, expiresIn): string
+generateToken(payload): string
 ```
 
 Generates a JWT token for the user with the given payload.
 
 ###### Parameters
 
-| Parameter | Type | Default value | Description |
-| ------ | ------ | ------ | ------ |
-| `payload` | `string` | `undefined` | The payload (id) to sign |
-| `expiresIn` | `string` | `'1d'` | The expiration time for the token (default 1 day) |
+| Parameter | Type | Description |
+| ------ | ------ | ------ |
+| `payload` | `string` | The payload (id) to sign |
 
 ###### Returns
 
@@ -142,7 +147,7 @@ The generated token
 
 ###### Defined in
 
-[src/libs/authentication-manager.ts:96](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/authentication-manager.ts#L96)
+[libs/authentication-manager.ts:130](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/authentication-manager.ts#L130)
 
 ##### getUserPermissions()
 
@@ -166,7 +171,7 @@ The permission of the user, or a rejected promise if the user does not exist
 
 ###### Defined in
 
-[src/libs/authentication-manager.ts:167](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/authentication-manager.ts#L167)
+[libs/authentication-manager.ts:202](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/authentication-manager.ts#L202)
 
 ##### haveMatchingUser()
 
@@ -191,7 +196,7 @@ Whether a matching user is found
 
 ###### Defined in
 
-[src/libs/authentication-manager.ts:68](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/authentication-manager.ts#L68)
+[libs/authentication-manager.ts:102](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/authentication-manager.ts#L102)
 
 ##### haveUser()
 
@@ -215,12 +220,15 @@ Whether the user exists
 
 ###### Defined in
 
-[src/libs/authentication-manager.ts:122](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/authentication-manager.ts#L122)
+[libs/authentication-manager.ts:156](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/authentication-manager.ts#L156)
 
 ##### login()
 
 ```ts
-login(id, password): Promise<string>
+login(
+   id, 
+   password, 
+turnstileToken): Promise<string>
 ```
 
 Login a user, returns the token
@@ -231,6 +239,7 @@ Login a user, returns the token
 | ------ | ------ | ------ |
 | `id` | `string` | The id to login |
 | `password` | `string` | The corresponding password |
+| `turnstileToken` | `string` | - |
 
 ###### Returns
 
@@ -240,7 +249,7 @@ Token generated, expires in 1 day
 
 ###### Defined in
 
-[src/libs/authentication-manager.ts:83](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/authentication-manager.ts#L83)
+[libs/authentication-manager.ts:117](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/authentication-manager.ts#L117)
 
 ##### updatePassword()
 
@@ -263,7 +272,7 @@ Updates the password for a given user.
 
 ###### Defined in
 
-[src/libs/authentication-manager.ts:132](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/authentication-manager.ts#L132)
+[libs/authentication-manager.ts:166](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/authentication-manager.ts#L166)
 
 ##### verifyHash()
 
@@ -288,7 +297,7 @@ Whether the password matches the hash
 
 ###### Defined in
 
-[src/libs/authentication-manager.ts:58](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/authentication-manager.ts#L58)
+[libs/authentication-manager.ts:92](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/authentication-manager.ts#L92)
 
 ##### verifyToken()
 
@@ -313,4 +322,4 @@ Whether the token matches the payload
 
 ###### Defined in
 
-[src/libs/authentication-manager.ts:107](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/authentication-manager.ts#L107)
+[libs/authentication-manager.ts:141](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/authentication-manager.ts#L141)

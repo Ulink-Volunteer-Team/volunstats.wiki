@@ -35,15 +35,15 @@ This will trigger all handlers when death signal is received.
 
 ###### Defined in
 
-[src/utils/death-event.ts:15](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/death-event.ts#L15)
+[utils/death-event.ts:15](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/death-event.ts#L15)
 
 #### Properties
 
 | Property | Type | Default value | Defined in |
 | ------ | ------ | ------ | ------ |
-| `count` | `number` | `0` | [src/utils/death-event.ts:9](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/death-event.ts#L9) |
-| `handlerNames` | `Map`\<`number`, `string`\> | `undefined` | [src/utils/death-event.ts:8](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/death-event.ts#L8) |
-| `handlers` | `Map`\<`number`, () => `boolean` \| `Promise`\<`boolean`\>\> | `undefined` | [src/utils/death-event.ts:7](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/death-event.ts#L7) |
+| `count` | `number` | `0` | [utils/death-event.ts:9](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/death-event.ts#L9) |
+| `handlerNames` | `Map`\<`number`, `string`\> | `undefined` | [utils/death-event.ts:8](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/death-event.ts#L8) |
+| `handlers` | `Map`\<`number`, () => `boolean` \| `Promise`\<`boolean`\>\> | `undefined` | [utils/death-event.ts:7](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/death-event.ts#L7) |
 
 #### Methods
 
@@ -70,7 +70,7 @@ A unique identifier for the handler.
 
 ###### Defined in
 
-[src/utils/death-event.ts:38](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/death-event.ts#L38)
+[utils/death-event.ts:38](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/death-event.ts#L38)
 
 ##### prepareToDie()
 
@@ -94,7 +94,7 @@ False if any handler returns false, otherwise true.
 
 ###### Defined in
 
-[src/utils/death-event.ts:58](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/death-event.ts#L58)
+[utils/death-event.ts:58](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/death-event.ts#L58)
 
 ##### removeJob()
 
@@ -116,4 +116,4 @@ Removes a job from the death event.
 
 ###### Defined in
 
-[src/utils/death-event.ts:49](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/death-event.ts#L49)
+[utils/death-event.ts:49](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/death-event.ts#L49)
