@@ -7,6 +7,7 @@
 | [api](../wiki/api) | - |
 | [api/authentication](../wiki/api.authentication) | - |
 | [api/base](../wiki/api.base) | - |
+| [api/database](../wiki/api.database) | - |
 | [api/events](../wiki/api.events) | - |
 | [api/recruitment](../wiki/api.recruitment) | - |
 | [api/students](../wiki/api.students) | - |

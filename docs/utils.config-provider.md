@@ -50,7 +50,7 @@ A class for reading and validating configuration files.
 ##### getConfig()
 
 ```ts
-getConfig(file): Promise<TypeOf<T>>
+getConfig(file): Promise<Required<TypeOf<T>>>
 ```
 
 ###### Parameters
@@ -61,14 +61,14 @@ getConfig(file): Promise<TypeOf<T>>
 
 ###### Returns
 
-`Promise`\<`TypeOf`\<`T`\>\>
+`Promise`\<`Required`\<`TypeOf`\<`T`\>\>\>
 
 a Promise that resolves to a validated configuration object
 
 The configuration object is constructed from the following sources in order of priority:
 1. The default values provided in the constructor
 2. The values loaded from the configuration file
-3. The values set as environment variables
+3. The values set as environment variables (parsed by JSON)
 
 If a value is set in multiple sources, the value from the highest-priority source will be used.
 

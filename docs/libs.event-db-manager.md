@@ -20,7 +20,8 @@ Renames and re-exports [EventDBManager](../wiki/libs.event-db-manager#eventdbman
 new EventDBManager(
    db, 
    studentDB, 
-   recruitmentDB): EventDBManager
+   recruitmentDB, 
+   initCallback?): EventDBManager
 ```
 
 Constructs a new EventDBManager instance.
@@ -32,6 +33,7 @@ Constructs a new EventDBManager instance.
 | `db` | [`DatabaseWrapper`](../wiki/utils.sqlite-wrapper#databasewrapper) | The DatabaseWrapper instance to be used for database operations. |
 | `studentDB` | [`StudentDBManager`](../wiki/libs.student-db-manager#studentdbmanager) | The StudentDBManager instance to be used for student database operations. |
 | `recruitmentDB` | [`RecruitmentDBManager`](../wiki/libs.recruitment-db-manager#recruitmentdbmanager) | The RecruitmentDBManager instance to be used for recruitment database operations. |
+| `initCallback`? | () => `void` | - |
 
 ###### Returns
 
@@ -39,16 +41,16 @@ Constructs a new EventDBManager instance.
 
 ###### Defined in
 
-[libs/event-db-manager.ts:18](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L18)
+[libs/event-db-manager.ts:19](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L19)
 
 #### Properties
 
 | Property | Modifier | Type | Default value | Defined in |
 | ------ | ------ | ------ | ------ | ------ |
-| `db` | `public` | [`DatabaseWrapper`](../wiki/utils.sqlite-wrapper#databasewrapper) | `undefined` | [libs/event-db-manager.ts:8](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L8) |
-| `recruitmentDB` | `public` | [`RecruitmentDBManager`](../wiki/libs.recruitment-db-manager#recruitmentdbmanager) | `undefined` | [libs/event-db-manager.ts:10](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L10) |
-| `studentDB` | `public` | [`StudentDBManager`](../wiki/libs.student-db-manager#studentdbmanager) | `undefined` | [libs/event-db-manager.ts:9](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L9) |
-| `tableName` | `readonly` | `"event"` | `"event"` | [libs/event-db-manager.ts:11](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L11) |
+| `db` | `public` | [`DatabaseWrapper`](../wiki/utils.sqlite-wrapper#databasewrapper) | `undefined` | [libs/event-db-manager.ts:9](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L9) |
+| `recruitmentDB` | `public` | [`RecruitmentDBManager`](../wiki/libs.recruitment-db-manager#recruitmentdbmanager) | `undefined` | [libs/event-db-manager.ts:11](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L11) |
+| `studentDB` | `public` | [`StudentDBManager`](../wiki/libs.student-db-manager#studentdbmanager) | `undefined` | [libs/event-db-manager.ts:10](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L10) |
+| `tableName` | `readonly` | `"event"` | `"event"` | [libs/event-db-manager.ts:12](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L12) |
 
 #### Methods
 
@@ -75,8 +77,8 @@ A promise that resolves to an object containing the number of changes
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| `changes` | `number` | [libs/event-db-manager.ts:61](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L61) |
-| `lastInsertRowid` | `number` \| `bigint` | [libs/event-db-manager.ts:62](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L62) |
+| `changes` | `number` | [libs/event-db-manager.ts:71](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L71) |
+| `lastInsertRowid` | `number` \| `bigint` | [libs/event-db-manager.ts:72](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L72) |
 
 ###### Throws
 
@@ -85,7 +87,7 @@ An error if any of the student or event IDs do not exist in their
 
 ###### Defined in
 
-[libs/event-db-manager.ts:44](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L44)
+[libs/event-db-manager.ts:58](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L58)
 
 ##### calculateVolunteerHour()
 
@@ -110,7 +112,7 @@ A promise that resolves to the total number of volunteer hours.
 
 ###### Defined in
 
-[libs/event-db-manager.ts:147](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L147)
+[libs/event-db-manager.ts:157](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L157)
 
 ##### deleteRecords()
 
@@ -135,8 +137,8 @@ operation, or rejects with a warning message if any student or event does not ex
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| `changes` | `number` | [libs/event-db-manager.ts:229](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L229) |
-| `lastInsertRowid` | `number` \| `bigint` | [libs/event-db-manager.ts:230](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L230) |
+| `changes` | `number` | [libs/event-db-manager.ts:241](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L241) |
+| `lastInsertRowid` | `number` \| `bigint` | [libs/event-db-manager.ts:242](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L242) |
 
 ###### Throws
 
@@ -144,7 +146,7 @@ An error if any student or event associated with the given IDs does not exist in
 
 ###### Defined in
 
-[libs/event-db-manager.ts:203](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L203)
+[libs/event-db-manager.ts:215](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L215)
 
 ##### deleteRecordsByEventID()
 
@@ -172,7 +174,7 @@ An error if the event does not exist in the database.
 
 ###### Defined in
 
-[libs/event-db-manager.ts:183](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L183)
+[libs/event-db-manager.ts:195](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L195)
 
 ##### deleteRecordsByStudentID()
 
@@ -200,7 +202,7 @@ An error if the student does not exist in the database.
 
 ###### Defined in
 
-[libs/event-db-manager.ts:165](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L165)
+[libs/event-db-manager.ts:177](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L177)
 
 ##### getRecruitmentIDsByStudentID()
 
@@ -228,7 +230,7 @@ An error if the student does not exist in the database.
 
 ###### Defined in
 
-[libs/event-db-manager.ts:131](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L131)
+[libs/event-db-manager.ts:141](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L141)
 
 ##### getStudentIDsByRecruitmentID()
 
@@ -256,7 +258,7 @@ An error if the event does not exist in the database.
 
 ###### Defined in
 
-[libs/event-db-manager.ts:115](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L115)
+[libs/event-db-manager.ts:125](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L125)
 
 ##### updateEventsOfAStudent()
 
@@ -283,7 +285,7 @@ An error if updating the events fails.
 
 ###### Defined in
 
-[libs/event-db-manager.ts:73](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L73)
+[libs/event-db-manager.ts:83](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L83)
 
 ##### updateStudentsOfAnEvent()
 
@@ -310,4 +312,4 @@ An error if updating the students fails.
 
 ###### Defined in
 
-[libs/event-db-manager.ts:94](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L94)
+[libs/event-db-manager.ts:104](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/event-db-manager.ts#L104)

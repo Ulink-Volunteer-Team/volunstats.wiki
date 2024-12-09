@@ -19,8 +19,9 @@ Renames and re-exports [AuthenticationManager](../wiki/libs.authentication-manag
 ```ts
 new AuthenticationManager(
    db, 
+   config, 
    initCallback?, 
-   config?): AuthenticationManager
+   errorCallback?): AuthenticationManager
 ```
 
 Constructs a new AuthenticationManager instance.
@@ -30,8 +31,9 @@ Constructs a new AuthenticationManager instance.
 | Parameter | Type | Description |
 | ------ | ------ | ------ |
 | `db` | [`DatabaseWrapper`](../wiki/utils.sqlite-wrapper#databasewrapper) | The DatabaseWrapper instance to be used for database operations. |
+| `config` | `Partial`\<`AuthenticationManagerConfig`\> | - |
 | `initCallback`? | () => `void` | A callback function to be called after the database table is ready. |
-| `config`? | `Partial`\<`AuthenticationManagerConfig`\> | - |
+| `errorCallback`? | () => `void` | - |
 
 ###### Returns
 
@@ -77,7 +79,7 @@ Adds a new user to the database with a hashed password.
 
 ###### Defined in
 
-[libs/authentication-manager.ts:186](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/authentication-manager.ts#L186)
+[libs/authentication-manager.ts:190](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/authentication-manager.ts#L190)
 
 ##### deleteUser()
 
@@ -99,7 +101,7 @@ Deletes a user from the database.
 
 ###### Defined in
 
-[libs/authentication-manager.ts:212](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/authentication-manager.ts#L212)
+[libs/authentication-manager.ts:216](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/authentication-manager.ts#L216)
 
 ##### generateHash()
 
@@ -123,7 +125,7 @@ Hashed password
 
 ###### Defined in
 
-[libs/authentication-manager.ts:82](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/authentication-manager.ts#L82)
+[libs/authentication-manager.ts:86](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/authentication-manager.ts#L86)
 
 ##### generateToken()
 
@@ -147,7 +149,7 @@ The generated token
 
 ###### Defined in
 
-[libs/authentication-manager.ts:130](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/authentication-manager.ts#L130)
+[libs/authentication-manager.ts:134](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/authentication-manager.ts#L134)
 
 ##### getUserPermissions()
 
@@ -171,7 +173,7 @@ The permission of the user, or a rejected promise if the user does not exist
 
 ###### Defined in
 
-[libs/authentication-manager.ts:202](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/authentication-manager.ts#L202)
+[libs/authentication-manager.ts:206](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/authentication-manager.ts#L206)
 
 ##### haveMatchingUser()
 
@@ -196,7 +198,7 @@ Whether a matching user is found
 
 ###### Defined in
 
-[libs/authentication-manager.ts:102](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/authentication-manager.ts#L102)
+[libs/authentication-manager.ts:106](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/authentication-manager.ts#L106)
 
 ##### haveUser()
 
@@ -220,7 +222,7 @@ Whether the user exists
 
 ###### Defined in
 
-[libs/authentication-manager.ts:156](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/authentication-manager.ts#L156)
+[libs/authentication-manager.ts:160](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/authentication-manager.ts#L160)
 
 ##### login()
 
@@ -249,7 +251,7 @@ Token generated, expires in 1 day
 
 ###### Defined in
 
-[libs/authentication-manager.ts:117](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/authentication-manager.ts#L117)
+[libs/authentication-manager.ts:121](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/authentication-manager.ts#L121)
 
 ##### updatePassword()
 
@@ -272,7 +274,7 @@ Updates the password for a given user.
 
 ###### Defined in
 
-[libs/authentication-manager.ts:166](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/authentication-manager.ts#L166)
+[libs/authentication-manager.ts:170](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/authentication-manager.ts#L170)
 
 ##### verifyHash()
 
@@ -297,7 +299,7 @@ Whether the password matches the hash
 
 ###### Defined in
 
-[libs/authentication-manager.ts:92](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/authentication-manager.ts#L92)
+[libs/authentication-manager.ts:96](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/authentication-manager.ts#L96)
 
 ##### verifyToken()
 
@@ -322,4 +324,4 @@ Whether the token matches the payload
 
 ###### Defined in
 
-[libs/authentication-manager.ts:141](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/authentication-manager.ts#L141)
+[libs/authentication-manager.ts:145](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/authentication-manager.ts#L145)

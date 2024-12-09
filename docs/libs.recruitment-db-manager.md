@@ -17,7 +17,10 @@ Renames and re-exports [RecruitmentDBManager](../wiki/libs.recruitment-db-manage
 ##### new RecruitmentDBManager()
 
 ```ts
-new RecruitmentDBManager(db, initCallback?): RecruitmentDBManager
+new RecruitmentDBManager(
+   db, 
+   initCallback?, 
+   errorCallback?): RecruitmentDBManager
 ```
 
 Constructs a new RecruitmentDBManager instance.
@@ -28,6 +31,7 @@ Constructs a new RecruitmentDBManager instance.
 | ------ | ------ | ------ |
 | `db` | [`DatabaseWrapper`](../wiki/utils.sqlite-wrapper#databasewrapper) | The DatabaseWrapper instance to be used for database operations. |
 | `initCallback`? | () => `void` | An optional callback function to be called after the database table is prepared. |
+| `errorCallback`? | () => `void` | - |
 
 ###### Returns
 
@@ -67,7 +71,7 @@ The result of the insert command.
 
 ###### Defined in
 
-[libs/recruitment-db-manager.ts:64](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/recruitment-db-manager.ts#L64)
+[libs/recruitment-db-manager.ts:69](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/recruitment-db-manager.ts#L69)
 
 ##### getAllRecruitmentInfo()
 
@@ -85,7 +89,7 @@ An array of objects with only the `id` and `eventName` fields.
 
 ###### Defined in
 
-[libs/recruitment-db-manager.ts:189](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/recruitment-db-manager.ts#L189)
+[libs/recruitment-db-manager.ts:194](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/recruitment-db-manager.ts#L194)
 
 ##### getRecruitmentByID()
 
@@ -109,7 +113,7 @@ The recruitment with the given id, or undefined if it does not exist.
 
 ###### Defined in
 
-[libs/recruitment-db-manager.ts:82](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/recruitment-db-manager.ts#L82)
+[libs/recruitment-db-manager.ts:87](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/recruitment-db-manager.ts#L87)
 
 ##### getRecruitmentsByFuzzySearch()
 
@@ -136,7 +140,7 @@ An array of RecruitmentDataType objects that match the search criteria.
 
 ###### Defined in
 
-[libs/recruitment-db-manager.ts:148](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/recruitment-db-manager.ts#L148)
+[libs/recruitment-db-manager.ts:153](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/recruitment-db-manager.ts#L153)
 
 ##### haveRecruitmentWithID()
 
@@ -160,7 +164,7 @@ Whether a recruitment with the given id exists
 
 ###### Defined in
 
-[libs/recruitment-db-manager.ts:97](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/recruitment-db-manager.ts#L97)
+[libs/recruitment-db-manager.ts:102](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/recruitment-db-manager.ts#L102)
 
 ##### removeRecruitments()
 
@@ -190,7 +194,7 @@ If any recruitment with the given id does not exist.
 
 ###### Defined in
 
-[libs/recruitment-db-manager.ts:165](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/recruitment-db-manager.ts#L165)
+[libs/recruitment-db-manager.ts:170](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/recruitment-db-manager.ts#L170)
 
 ##### updateRecruitments()
 
@@ -218,7 +222,7 @@ If any of the recruitments with the given id do not exist.
 
 ###### Defined in
 
-[libs/recruitment-db-manager.ts:113](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/recruitment-db-manager.ts#L113)
+[libs/recruitment-db-manager.ts:118](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/recruitment-db-manager.ts#L118)
 
 ## Type Aliases
 

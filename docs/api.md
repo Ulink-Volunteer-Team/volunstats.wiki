@@ -12,4 +12,4 @@ default: object[];
 
 #### Defined in
 
-[api/index.ts:7](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/index.ts#L7)
+[api/index.ts:8](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/index.ts#L8)

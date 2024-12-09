@@ -45,6 +45,24 @@ Initializes a StaticProvider instance.
 
 #### Methods
 
+##### removeServes()
+
+```ts
+removeServes(): void
+```
+
+Removes the static file serving middleware set up by serve().
+
+It filters out the middleware from the Express app's stack.
+
+###### Returns
+
+`void`
+
+###### Defined in
+
+[utils/static-provider.ts:55](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/utils/static-provider.ts#L55)
+
 ##### serve()
 
 ```ts

@@ -14,14 +14,15 @@ type RouteDataAccessType: object;
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| `authenticationManager` | [`AuthenticationManager`](../wiki/libs.authentication-manager#authenticationmanager) | [api/base.ts:13](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L13) |
-| `eventsDBManager` | [`EventDBManager`](../wiki/libs.event-db-manager#eventdbmanager) | [api/base.ts:15](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L15) |
-| `recruitmentDBManager` | [`RecruitmentDBManager`](../wiki/libs.recruitment-db-manager#recruitmentdbmanager) | [api/base.ts:14](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L14) |
-| `studentDBManager` | [`StudentDBManager`](../wiki/libs.student-db-manager#studentdbmanager) | [api/base.ts:12](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L12) |
+| `authenticationManager` | [`AuthenticationManager`](../wiki/libs.authentication-manager#authenticationmanager) | [api/base.ts:14](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L14) |
+| `database` | [`DatabaseWrapper`](../wiki/utils.sqlite-wrapper#databasewrapper) | [api/base.ts:17](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L17) |
+| `eventsDBManager` | [`EventDBManager`](../wiki/libs.event-db-manager#eventdbmanager) | [api/base.ts:16](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L16) |
+| `recruitmentDBManager` | [`RecruitmentDBManager`](../wiki/libs.recruitment-db-manager#recruitmentdbmanager) | [api/base.ts:15](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L15) |
+| `studentDBManager` | [`StudentDBManager`](../wiki/libs.student-db-manager#studentdbmanager) | [api/base.ts:13](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L13) |
 
 #### Defined in
 
-[api/base.ts:11](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L11)
+[api/base.ts:12](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L12)
 
 ***
 
@@ -37,7 +38,7 @@ type ServerRouteResolveType: object;
 
 #### Defined in
 
-[api/base.ts:23](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L23)
+[api/base.ts:25](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L25)
 
 ***
 
@@ -62,7 +63,7 @@ type ServerRouteType: (req, res, sessionManager, dataSource) => Promise<void>;
 
 #### Defined in
 
-[api/base.ts:18](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L18)
+[api/base.ts:20](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L20)
 
 ## Variables
 
@@ -74,7 +75,7 @@ const API_VERSION: "0.0.2" = "0.0.2";
 
 #### Defined in
 
-[api/base.ts:21](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L21)
+[api/base.ts:23](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L23)
 
 ## Functions
 
@@ -112,12 +113,12 @@ An object containing the name of the endpoint and a handler function that proces
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| `handler` | (`req`, `res`, `sessionManager`, `dataSource`) => `Promise`\<`void`\> | [api/base.ts:45](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L45) |
-| `name` | `string` | [api/base.ts:44](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L44) |
+| `handler` | (`req`, `res`, `sessionManager`, `dataSource`) => `Promise`\<`void`\> | [api/base.ts:47](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L47) |
+| `name` | `string` | [api/base.ts:46](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L46) |
 
 #### Defined in
 
-[api/base.ts:41](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L41)
+[api/base.ts:43](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L43)
 
 ***
 
@@ -152,7 +153,7 @@ The validated data, or throws an error if the data is invalid
 
 #### Defined in
 
-[api/base.ts:180](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L180)
+[api/base.ts:182](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L182)
 
 ***
 
@@ -183,7 +184,7 @@ A promise that resolves when the request has been handled and a response has bee
 
 #### Defined in
 
-[api/base.ts:246](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L246)
+[api/base.ts:248](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L248)
 
 ***
 
@@ -209,7 +210,7 @@ A string error message.
 
 #### Defined in
 
-[api/base.ts:165](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L165)
+[api/base.ts:167](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L167)
 
 ***
 
@@ -254,7 +255,7 @@ A promise that resolves when the request has been handled and a response has bee
 
 #### Defined in
 
-[api/base.ts:75](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L75)
+[api/base.ts:77](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L77)
 
 ***
 
@@ -285,7 +286,7 @@ A promise that resolves when the request has been handled and a response has bee
 
 #### Defined in
 
-[api/base.ts:213](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L213)
+[api/base.ts:215](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L215)
 
 ***
 
@@ -312,4 +313,4 @@ A promise that resolves when the request has been handled and a response has bee
 
 #### Defined in
 
-[api/base.ts:196](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L196)
+[api/base.ts:198](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L198)

@@ -14,8 +14,8 @@ const addRecruitments: object;
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| `handler` | (`req`, `res`, `sessionManager`, `dataSource`) => `Promise`\<`void`\> | [api/base.ts:45](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L45) |
-| `name` | `string` | [api/base.ts:44](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L44) |
+| `handler` | (`req`, `res`, `sessionManager`, `dataSource`) => `Promise`\<`void`\> | [api/base.ts:47](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L47) |
+| `name` | `string` | [api/base.ts:46](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L46) |
 
 #### Defined in
 
@@ -33,8 +33,8 @@ const calculateVolunteerHours: object;
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| `handler` | (`req`, `res`, `sessionManager`, `dataSource`) => `Promise`\<`void`\> | [api/base.ts:45](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L45) |
-| `name` | `string` | [api/base.ts:44](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L44) |
+| `handler` | (`req`, `res`, `sessionManager`, `dataSource`) => `Promise`\<`void`\> | [api/base.ts:47](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L47) |
+| `name` | `string` | [api/base.ts:46](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L46) |
 
 #### Defined in
 
@@ -64,8 +64,8 @@ const deleteRecruitments: object;
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| `handler` | (`req`, `res`, `sessionManager`, `dataSource`) => `Promise`\<`void`\> | [api/base.ts:45](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L45) |
-| `name` | `string` | [api/base.ts:44](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L44) |
+| `handler` | (`req`, `res`, `sessionManager`, `dataSource`) => `Promise`\<`void`\> | [api/base.ts:47](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L47) |
+| `name` | `string` | [api/base.ts:46](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L46) |
 
 #### Defined in
 
@@ -83,8 +83,8 @@ const getAllRecruitmentInfo: object;
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| `handler` | (`req`, `res`, `sessionManager`, `dataSource`) => `Promise`\<`void`\> | [api/base.ts:45](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L45) |
-| `name` | `string` | [api/base.ts:44](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L44) |
+| `handler` | (`req`, `res`, `sessionManager`, `dataSource`) => `Promise`\<`void`\> | [api/base.ts:47](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L47) |
+| `name` | `string` | [api/base.ts:46](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L46) |
 
 #### Defined in
 
@@ -102,8 +102,8 @@ const getRecruitmentByID: object;
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| `handler` | (`req`, `res`, `sessionManager`, `dataSource`) => `Promise`\<`void`\> | [api/base.ts:45](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L45) |
-| `name` | `string` | [api/base.ts:44](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L44) |
+| `handler` | (`req`, `res`, `sessionManager`, `dataSource`) => `Promise`\<`void`\> | [api/base.ts:47](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L47) |
+| `name` | `string` | [api/base.ts:46](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L46) |
 
 #### Defined in
 
@@ -121,8 +121,8 @@ const getRecruitmentsByFuzzySearch: object;
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| `handler` | (`req`, `res`, `sessionManager`, `dataSource`) => `Promise`\<`void`\> | [api/base.ts:45](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L45) |
-| `name` | `string` | [api/base.ts:44](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L44) |
+| `handler` | (`req`, `res`, `sessionManager`, `dataSource`) => `Promise`\<`void`\> | [api/base.ts:47](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L47) |
+| `name` | `string` | [api/base.ts:46](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L46) |
 
 #### Defined in
 
@@ -140,8 +140,8 @@ const getRecruitmentsByIDs: object;
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| `handler` | (`req`, `res`, `sessionManager`, `dataSource`) => `Promise`\<`void`\> | [api/base.ts:45](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L45) |
-| `name` | `string` | [api/base.ts:44](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L44) |
+| `handler` | (`req`, `res`, `sessionManager`, `dataSource`) => `Promise`\<`void`\> | [api/base.ts:47](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L47) |
+| `name` | `string` | [api/base.ts:46](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L46) |
 
 #### Defined in
 
@@ -159,8 +159,8 @@ const updateRecruitments: object;
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| `handler` | (`req`, `res`, `sessionManager`, `dataSource`) => `Promise`\<`void`\> | [api/base.ts:45](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L45) |
-| `name` | `string` | [api/base.ts:44](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L44) |
+| `handler` | (`req`, `res`, `sessionManager`, `dataSource`) => `Promise`\<`void`\> | [api/base.ts:47](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L47) |
+| `name` | `string` | [api/base.ts:46](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/api/base.ts#L46) |
 
 #### Defined in
 

@@ -17,7 +17,10 @@ Renames and re-exports [StudentDBManager](../wiki/libs.student-db-manager#studen
 ##### new StudentDBManager()
 
 ```ts
-new StudentDBManager(db, initCallback?): StudentDBManager
+new StudentDBManager(
+   db, 
+   initCallback?, 
+   errorCallback?): StudentDBManager
 ```
 
 Constructs a new StudentDBManager instance.
@@ -28,6 +31,7 @@ Constructs a new StudentDBManager instance.
 | ------ | ------ | ------ |
 | `db` | [`DatabaseWrapper`](../wiki/utils.sqlite-wrapper#databasewrapper) | The DatabaseWrapper instance to be used for database operations. |
 | `initCallback`? | () => `void` | A callback function to be called after the database table is ready. |
+| `errorCallback`? | () => `void` | - |
 
 ###### Returns
 
@@ -71,7 +75,7 @@ An error if any of the students already exist in the database.
 
 ###### Defined in
 
-[libs/student-db-manager.ts:39](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/student-db-manager.ts#L39)
+[libs/student-db-manager.ts:44](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/student-db-manager.ts#L44)
 
 ##### getAllStudents()
 
@@ -89,7 +93,7 @@ A promise that resolves to an array of all student objects, each containing an i
 
 ###### Defined in
 
-[libs/student-db-manager.ts:151](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/student-db-manager.ts#L151)
+[libs/student-db-manager.ts:156](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/student-db-manager.ts#L156)
 
 ##### getStudentByFuzzySearch()
 
@@ -113,7 +117,7 @@ An array of students with names matching the pattern.
 
 ###### Defined in
 
-[libs/student-db-manager.ts:138](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/student-db-manager.ts#L138)
+[libs/student-db-manager.ts:143](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/student-db-manager.ts#L143)
 
 ##### getStudentByID()
 
@@ -137,7 +141,7 @@ The student if found, otherwise undefined.
 
 ###### Defined in
 
-[libs/student-db-manager.ts:123](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/student-db-manager.ts#L123)
+[libs/student-db-manager.ts:128](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/student-db-manager.ts#L128)
 
 ##### haveStudentWithID()
 
@@ -161,7 +165,7 @@ Whether a student with the given ID exists.
 
 ###### Defined in
 
-[libs/student-db-manager.ts:108](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/student-db-manager.ts#L108)
+[libs/student-db-manager.ts:113](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/student-db-manager.ts#L113)
 
 ##### removeStudents()
 
@@ -183,7 +187,7 @@ Removes a student from the database by their ID.
 
 ###### Defined in
 
-[libs/student-db-manager.ts:59](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/student-db-manager.ts#L59)
+[libs/student-db-manager.ts:64](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/student-db-manager.ts#L64)
 
 ##### updateStudents()
 
@@ -207,7 +211,7 @@ The number of rows changed.
 
 ###### Defined in
 
-[libs/student-db-manager.ts:84](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/student-db-manager.ts#L84)
+[libs/student-db-manager.ts:89](https://github.com/Ulink-Volunteer-Team/statistics-system/blob/main/src/libs/student-db-manager.ts#L89)
 
 ## Type Aliases
 
